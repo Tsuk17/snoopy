@@ -1,0 +1,90 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+
+export default function SnoopyGFProposal() {
+  const [answered, setAnswered] = useState(null);
+
+  return (
+    <div className="min-h-screen bg-sky-200 flex flex-col items-center justify-center p-6 text-center">
+      <motion.h1
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="text-4xl font-bold mb-6"
+      >
+        🌼 Snoopy has a question for you 🌼
+      </motion.h1>
+
+      <motion.img
+        src="https://upload.wikimedia.org/wikipedia/en/5/53/Snoopy_Peanuts.png"
+        alt="Snoopy"
+        className="w-48 mb-6"
+        initial={{ scale: 0.8, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+      />
+
+      {!answered && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }}
+          className="bg-white p-6 rounded-2xl shadow-xl max-w-md"
+        >
+          <p className="text-xl mb-6">Will you be my girlfriend? 💛</p>
+
+          <div className="flex items-center justify-center gap-4">
+            <button
+              onClick={() => setAnswered("yes")}
+              className="px-6 py-3 bg-pink-400 text-white rounded-2xl shadow-md text-lg hover:bg-pink-500 transition"
+            >
+              Yes!
+            </button>
+
+            <button
+              onClick={() => setAnswered("no")}
+              className="px-6 py-3 bg-gray-300 text-gray-700 rounded-2xl shadow-md text-lg hover:bg-gray-400 transition"
+            >
+              No
+            </button>
+          </div>
+        </motion.div>
+      )}
+
+      {answered === "yes" && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          className="mt-6 bg-white p-6 rounded-2xl shadow-xl max-w-md"
+        >
+          <p className="text-2xl font-semibold mb-4">Yay!! Snoopy is dancing! 🎉🐾</p>
+          <motion.img
+            src="https://media.tenor.com/yEvqD2J2iFoAAAAi/snoopy-dance.gif"
+            alt="Snoopy dance"
+            className="w-48 mx-auto"
+            initial={{ rotate: -5 }}
+            animate={{ rotate: 5 }}
+            transition={{ duration: 0.5, repeat: Infinity, repeatType: "reverse" }}
+          />
+        </motion.div>
+      )}
+
+      {answered === "no" && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          className="mt-6 bg-white p-6 rounded-2xl shadow-xl max-w-md"
+        >
+          <p className="text-xl mb-4">Oh no... Snoopy is sad 😢</p>
+          <img
+            src="https://media.tenor.com/zyU9_0uA2KQAAAAC/snoopy-sad.gif"
+            alt="Snoopy sad"
+            className="w-40 mx-auto"
+          />
+        </motion.div>
+      )}
+    </div>
+  );
+}
